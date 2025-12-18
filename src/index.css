@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --win-gray: #c0c0c0;
+  --win-dark: #808080;
+  --win-darker: #000000;
+  --win-light: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #008080; /* Teal Fallback */
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  overflow: hidden; /* Prevents scrollbars */
+  user-select: none; /* Prevents highlighting text while playing */
+}
+
+/* WINDOWS 95 UTILITIES */
+@layer components {
+  .shadow-win95-out {
+    box-shadow: inset 1px 1px #fff, inset -1px -1px #000, inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+  }
+  
+  .shadow-win95-in {
+    box-shadow: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+  }
+
+  .win95-btn {
+    @apply bg-win95-gray px-3 py-1 text-black text-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-win95-in shadow-win95-out min-w-[20px] flex items-center justify-center;
+  }
+}
+
+/* NEON & ANIMATIONS */
+.neon-glow {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+}
+
+.neon-border {
+  box-shadow: 0 0 10px #ff2a6d, 0 0 20px #ff2a6d, inset 0 0 10px #ff2a6d;
+  border: 1px solid #ff2a6d;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
